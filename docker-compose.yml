@@ -25,3 +25,16 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+  postgres_client:
+    container_name: tracksuit-data-technical-test-postgres-client
+    image: dpage/pgadmin4:9.7.0
+    environment:
+      - PGADMIN_DEFAULT_EMAIL=user@domain.com
+      - PGADMIN_DEFAULT_PASSWORD=postgres
+    ports:
+      - 5050:80
+    volumes:
+      - ./config/servers.json:/pgadmin4/servers.json
+    depends_on:
+      postgres:
+        condition: service_healthy
