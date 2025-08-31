@@ -17,9 +17,31 @@ clean-targets: # directories to be removed by `dbt clean`
 
 models:
   tracksuit_data_technical_test:
+    staging:
+      +schema: staging
+      +enabled: true
+      +materialized: view
+      +contract:
+        enforced: true
+    intermediate:
+      +schema: intermediate
+      +enabled: true
+      +materialized: view
+    public:
+      +schema: public
+      +enabled: true
+      +materialized: table
+      +persist_docs:
+        relation: true
+        columns: true
+      +contract:
+        enforced: true
+
+    
 
 seeds:
   tracksuit_data_technical_test:
     raw_survey_data:
+      +schema: staging
       +column_types:
         data: json
