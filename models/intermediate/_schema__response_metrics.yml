@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: int__response_metrics
+    columns:
+      - name: brand_result_id
+        description: Surrogate primary key
+        data_tests:
+          - not_null
+          - unique
+      - name: category_id
+        description: id column for category
+        data_tests:
+          - not_null
+      - name: question_type
+        description: type of survey question
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ["Preference", "Usage", "Consideration", "Prompted Awareness"]
+      - name: selected_brand_id
+        description: id of the brand which was selected in response to a survey question
+        data_tests:
+          - not_null
+      - name: survey_date
+        description: date of the survey
+        data_tests:
+          - not_null
+      - name: brand_response_pct
+        description: the percentage given by the sum of the weight of respondents who selected the brand for a particular question type, divided by the total weight of all respondents.
+        data_tests:
+          - not_null
+      - name: rolling_3_month_avg
+        description: the rolling 3 month average of the brand response pct
+        data_tests:
+          - not_null
+      

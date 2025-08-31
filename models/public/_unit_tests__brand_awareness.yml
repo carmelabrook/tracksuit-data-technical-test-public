@@ -1,0 +1,36 @@
+unit_tests:
+  - name: test__different_question_types__results_filtered
+    description: >
+      Given: I have different question types
+      When: The model is executed,
+      Then: The results are for only
+      prompted awareness.
+    model: brand_awareness
+    given:
+      - input: ref('int__response_metrics')
+        rows:
+          - { 
+              category_id: "1",
+              selected_brand_id: "a",
+              question_type: "Prompted Awareness",
+              survey_date: "2024-01-01",
+              brand_response_pct: 60.71,
+              rolling_3_month_avg: 60.71
+            }
+          - { 
+              category_id: "1",
+              selected_brand_id: "a",
+              question_type: "pear",
+              survey_date: "2024-01-01",
+              brand_response_pct: 90.15,
+              rolling_3_month_avg: 90.15
+            }
+    expect:
+      rows:
+        - { 
+            category_id: "1",
+            selected_brand_id: "a",
+            survey_date: "2024-01-01",
+            brand_awareness_pct: 60.71,
+            rolling_3_month_avg: 60.71
+          }
