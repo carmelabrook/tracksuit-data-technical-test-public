@@ -1,0 +1,270 @@
+unit_tests:
+  - name: test__different_categories__metrics_correct
+    description: >
+      Given: I have different categories,
+      When: The model is executed,
+      Then: The brand_response_pct is calculated
+      as the percentage for each category.
+    model: int__response_metrics
+    given:
+      - input: ref('stg__survey_data')
+        rows:
+          - { 
+              category_id: "1",
+              selected_brand_id: "a",
+              question_type: "apple",
+              survey_date: "2024-01-01",
+              respondent_weight: 0.5
+            }
+          - { 
+              category_id: "1",
+              selected_brand_id: "b",
+              question_type: "apple",
+              survey_date: "2024-01-01",
+              respondent_weight: 1.2
+            }
+          - { 
+              category_id: "2",
+              selected_brand_id: "a",
+              question_type: "apple",
+              survey_date: "2024-01-01",
+              respondent_weight: 0.8
+            }
+          - { 
+              category_id: "2",
+              selected_brand_id: "b",
+              question_type: "apple",
+              survey_date: "2024-01-01",
+              respondent_weight: 0.9
+            }
+    expect:
+      rows:
+        - { 
+            category_id: "1",
+            selected_brand_id: "a",
+            question_type: "apple",
+            survey_date: "2024-01-01",
+            brand_response_pct: 29.41
+          }
+        - { 
+            category_id: "1",
+            selected_brand_id: "b",
+            question_type: "apple",
+            survey_date: "2024-01-01",
+            brand_response_pct: 70.59
+          }
+        - { 
+            category_id: "2",
+            selected_brand_id: "a",
+            question_type: "apple",
+            survey_date: "2024-01-01",
+            brand_response_pct: 47.06
+          }
+        - { 
+            category_id: "2",
+            selected_brand_id: "b",
+            question_type: "apple",
+            survey_date: "2024-01-01",
+            brand_response_pct: 52.94
+          }
+  - name: test__different_question_type__metrics_correct
+    description: >
+      Given: I have different question types,
+      When: The model is executed,
+      Then: The brand_response_pct is calculated
+      as the percentage for each question type.
+    model: int__response_metrics
+    given:
+      - input: ref('stg__survey_data')
+        rows:
+          - { 
+              category_id: "1",
+              selected_brand_id: "a",
+              question_type: "apple",
+              survey_date: "2024-01-01",
+              respondent_weight: 0.5
+            }
+          - { 
+              category_id: "1",
+              selected_brand_id: "a",
+              question_type: "pear",
+              survey_date: "2024-01-01",
+              respondent_weight: 1.2
+            }
+          - { 
+              category_id: "1",
+              selected_brand_id: "b",
+              question_type: "apple",
+              survey_date: "2024-01-01",
+              respondent_weight: 0.8
+            }
+          - { 
+              category_id: "1",
+              selected_brand_id: "b",
+              question_type: "pear",
+              survey_date: "2024-01-01",
+              respondent_weight: 0.9
+            }
+    expect:
+      rows:
+        - { 
+            category_id: "1",
+            selected_brand_id: "a",
+            question_type: "apple",
+            survey_date: "2024-01-01",
+            brand_response_pct: 38.46
+          }
+        - { 
+            category_id: "1",
+            selected_brand_id: "a",
+            question_type: "pear",
+            survey_date: "2024-01-01",
+            brand_response_pct: 57.14
+          }
+        - { 
+            category_id: "1",
+            selected_brand_id: "b",
+            question_type: "apple",
+            survey_date: "2024-01-01",
+            brand_response_pct: 61.54
+          }
+        - { 
+            category_id: "1",
+            selected_brand_id: "b",
+            question_type: "pear",
+            survey_date: "2024-01-01",
+            brand_response_pct: 42.86
+          }
+  - name: test__different_survey_date__metrics_correct
+    description: >
+      Given: I have different survey dates,
+      When: The model is executed,
+      Then: The brand_response_pct is calculated
+      as the percentage for each month and the rolling
+      average is across 3 months.
+    model: int__response_metrics
+    given:
+      - input: ref('stg__survey_data')
+        rows:
+          - { 
+              category_id: "1",
+              selected_brand_id: "a",
+              question_type: "apple",
+              survey_date: "2024-01-01",
+              respondent_weight: 0.7
+            }
+          - { 
+              category_id: "1",
+              selected_brand_id: "a",
+              question_type: "apple",
+              survey_date: "2024-01-15",
+              respondent_weight: 0.4
+            }
+          - { 
+              category_id: "1",
+              selected_brand_id: "a",
+              question_type: "apple",
+              survey_date: "2024-02-01",
+              respondent_weight: 0.95
+            }
+          - { 
+              category_id: "1",
+              selected_brand_id: "a",
+              question_type: "apple",
+              survey_date: "2024-03-01",
+              respondent_weight: 1.25
+            }
+          - { 
+              category_id: "1",
+              selected_brand_id: "b",
+              question_type: "apple",
+              survey_date: "2024-01-01",
+              respondent_weight: 0.9
+            }
+          - { 
+              category_id: "1",
+              selected_brand_id: "b",
+              question_type: "apple",
+              survey_date: "2024-01-15",
+              respondent_weight: 0.7
+            }
+          - { 
+              category_id: "1",
+              selected_brand_id: "b",
+              question_type: "apple",
+              survey_date: "2024-02-01",
+              respondent_weight: 1.1
+            }
+          - { 
+              category_id: "1",
+              selected_brand_id: "b",
+              question_type: "apple",
+              survey_date: "2024-03-01",
+              respondent_weight: 0.8
+            }
+    expect:
+      rows:
+        - { 
+            category_id: "1",
+            selected_brand_id: "a",
+            question_type: "apple",
+            survey_date: "2024-01-01",
+            brand_response_pct: 43.75,
+            rolling_3_month_avg: 43.75
+          }
+        - { 
+            category_id: "1",
+            selected_brand_id: "a",
+            question_type: "apple",
+            survey_date: "2024-01-15",
+            brand_response_pct: 36.36,
+            rolling_3_month_avg: 40.06
+          }
+        - { 
+            category_id: "1",
+            selected_brand_id: "a",
+            question_type: "apple",
+            survey_date: "2024-02-01",
+            brand_response_pct: 46.34,
+            rolling_3_month_avg: 42.15
+          }
+        - { 
+            category_id: "1",
+            selected_brand_id: "a",
+            question_type: "apple",
+            survey_date: "2024-03-01",
+            brand_response_pct: 60.98,
+            rolling_3_month_avg: 46.86
+          }
+        - { 
+            category_id: "1",
+            selected_brand_id: "b",
+            question_type: "apple",
+            survey_date: "2024-01-01",
+            brand_response_pct: 56.25,
+            rolling_3_month_avg: 56.25
+          }
+        - { 
+            category_id: "1",
+            selected_brand_id: "b",
+            question_type: "apple",
+            survey_date: "2024-01-15",
+            brand_response_pct: 63.64,
+            rolling_3_month_avg: 59.94
+          }
+        - { 
+            category_id: "1",
+            selected_brand_id: "b",
+            question_type: "apple",
+            survey_date: "2024-02-01",
+            brand_response_pct: 53.66,
+            rolling_3_month_avg: 57.85
+          }
+        - { 
+            category_id: "1",
+            selected_brand_id: "b",
+            question_type: "apple",
+            survey_date: "2024-03-01",
+            brand_response_pct: 39.02,
+            rolling_3_month_avg: 53.14
+          }

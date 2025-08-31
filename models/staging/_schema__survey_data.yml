@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: stg__survey_data
+    columns:
+      - name: survey_response_id
+        description: Surrogate primary key
+        data_type: string
+        data_tests:
+          - not_null
+          - unique
+      - name: category_id
+        description: id column for category
+        data_type: string
+        data_tests:
+          - not_null
+      - name: selected_brand_id
+        description: Id of the brand which was selected in response to a survey question
+        data_type: string
+        data_tests:
+          - not_null
+      - name: respondent_id
+        description: Id of the respondent who answered the survey question.
+        data_type: string
+        data_tests:
+          - not_null
+      - name: category_name
+        description: Name of category
+        data_type: string
+        data_tests:
+          - not_null
+      - name: question_type
+        description: Type of survey question
+        data_type: string
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ["Preference", "Usage", "Consideration", "Prompted Awareness"]
+      - name: survey_date
+        description: Date of the survey
+        data_type: date
+        data_tests:
+          - not_null
+      - name: respondent_weight
+        description: Each respondent's response is weighted differently, depending on the prevalence of their demographic.
+        data_type: float
+        data_tests:
+          - not_null
+      

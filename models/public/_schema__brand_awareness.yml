@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: brand_awareness
+    columns:
+      - name: brand_awareness_id
+        description: Surrogate primary key
+        data_type: string
+        data_tests:
+          - not_null
+          - unique
+      - name: category_id
+        description: Id for category
+        data_type: string
+        data_tests:
+          - not_null
+      - name: selected_brand_id
+        description: Id of the brand
+        data_type: string
+        data_tests:
+          - not_null
+      - name: survey_date
+        description: Date of the survey
+        data_type: date
+        data_tests:
+          - not_null
+      - name: brand_awareness_pct
+        description: The percentage of people qualifying for the category who are aware of the brand when prompted.
+        data_type: numeric(10,2)
+        data_tests:
+          - not_null
+      - name: rolling_3_month_avg
+        description: The rolling 3 month average of the brand awareness pct
+        data_type: numeric(10,2)
+        data_tests:
+          - not_null
